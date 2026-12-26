@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "site": "https://practicalsynthesis.org/",
+  "name": "Practical Synthesis",
+  "updated": "2026-12-26",
+  "entries": [
+    {
+      "id": "urn:air:practicalsynthesis.org:home",
+      "url": "https://practicalsynthesis.org/",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:psy2009",
+      "url": "https://practicalsynthesis.org/psy2009/",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:psy2011",
+      "url": "https://practicalsynthesis.org/psy2011/",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:psy2012",
+      "url": "https://practicalsynthesis.org/psy2012/",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:psy2013",
+      "url": "https://practicalsynthesis.org/psy2013/",
+      "updated": "2026-12-21"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:fender",
+      "url": "https://practicalsynthesis.org/fender/",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:PSynSyn",
+      "url": "https://practicalsynthesis.org/PSynSyn.html",
+      "updated": "2026-12-19"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:articles-relaxed-memory-models",
+      "url": "https://practicalsynthesis.org/articles/relaxed-memory-models.html",
+      "updated": "2026-12-18"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:articles-reactive-synthesis-ltl",
+      "url": "https://practicalsynthesis.org/articles/reactive-synthesis-ltl.html",
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:articles-static-analysis-soundness",
+      "url": "https://practicalsynthesis.org/articles/static-analysis-soundness.html",
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:articles-lock-free-data-structures",
+      "url": "https://practicalsynthesis.org/articles/lock-free-data-structures.html",
+      "updated": "2026-12-15"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:articles-smt-solvers-guide",
+      "url": "https://practicalsynthesis.org/articles/smt-solvers-guide.html",
+      "updated": "2026-12-14"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:articles-verification-reading-list",
+      "url": "https://practicalsynthesis.org/articles/verification-reading-list.html",
+      "updated": "2026-12-13"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:about",
+      "url": "https://practicalsynthesis.org/about.html",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "urn:air:practicalsynthesis.org:privacy",
+      "url": "https://practicalsynthesis.org/privacy.html",
+      "updated": "2026-12-10"
+    }
+  ]
+}
