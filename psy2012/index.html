@@ -1,46 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PSY 2012 — Practical Synthesis Co-Located With ECOOP 2012</title>
-  <meta name="description" content="Reference summary of PSY 2012 (co-located with the 26th European Conference on Object-Oriented Programming): synthesis for object-oriented and concurrent software.">
-  <link rel="canonical" href="https://practicalsynthesis.org/psy2012/">
-  <meta property="og:title" content="PSY 2012 — Practical Synthesis Co-Located With ECOOP 2012">
-  <meta property="og:description" content="Reference summary of PSY 2012 (co-located with the 26th European Conference on Object-Oriented Programming): synthesis for object-oriented and concurrent software.">
-  <meta property="og:url" content="https://practicalsynthesis.org/psy2012/">
-  <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/style.css">
-  
-</head>
-<body>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
-      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/" aria-current="page">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
-    </div>
-  </header>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSY 2012 — Practical Synthesis at ECOOP 2012 Archive</title><meta name="description" content="Reference summary of PSY 2012 co-located with ECOOP 2012: object-oriented program sketching, concurrency repair, and API composition."><link rel="canonical" href="https://practicalsynthesis.org/psy2012/">
+  <meta property="og:title" content="PSY 2012 — Practical Synthesis at ECOOP 2012 Archive"><meta property="og:description" content="Reference summary of PSY 2012 co-located with ECOOP 2012: object-oriented program sketching, concurrency repair, and API composition."><meta property="og:url" content="https://practicalsynthesis.org/psy2012/"><meta property="og:type" content="article"><meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="text/markdown" href="/llms.txt"><link rel="ard" href="/.well-known/ard.json"><link rel="stylesheet" href="/style.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/psy2012/#webpage","url":"https://practicalsynthesis.org/psy2012/","name":"PSY 2012 — Practical Synthesis at ECOOP 2012 Archive","description":"Reference summary of PSY 2012 co-located with ECOOP 2012: object-oriented program sketching, concurrency repair, and API composition.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/psy2012/#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-22"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/psy2012/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"PSY 2012","item":"https://practicalsynthesis.org/psy2012/"}]}]}</script>
+</head><body>
+  <header class="masthead"><div class="container masthead-inner"><a class="site-title" href="/">Practical<span>Synthesis</span>.org</a><nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/" aria-current="page">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav></div></header>
   <main><div class="container"><div class="crumb"><a href="/">Archive</a> / PSY 2012</div>
     <h1>PSY 2012: Practical Synthesis (ECOOP Co-Located Workshop)</h1>
-    <div class="meta">Archive Reference · Co-located with ECOOP 2012</div>
-    <p>Held alongside the 26th European Conference on Object-Oriented Programming (ECOOP 2012), <strong>PSY 2012</strong> bridged the formal methods community with mainstream object-oriented software engineering—focusing on how synthesis engines can assist working programmers rather than replacing them.</p>
-    <h2>Key Research Directions</h2>
+    <time class="meta" datetime="2026-12-22">Archive Reference Updated: December 22, 2026 &middot; Co-located with ECOOP 2012</time>
+    <div class="abstract"><p>Co-located with the 26th European Conference on Object-Oriented Programming (ECOOP 2012), <strong>PSY 2012</strong> bridged formal verification researchers with mainstream object-oriented software engineering—focusing on assistant synthesizers that accelerate working programmers.</p></div>
+    <h2>What Core Synthesis Approaches Were Highlighted at PSY 2012?</h2>
+    <p>Rather than treating synthesis as a black-box replacement for engineers, PSY 2012 emphasized interactive collaboration between typed object libraries, behavioral examples, and constraint solvers.</p>
     <ul>
-      <li><strong>Program Sketching:</strong> Allowing developers to write high-level structural templates ("sketches") while an <a href="/articles/smt-solvers-guide.html">SMT solver</a> fills tricky bit-level or index-arithmetic holes.</li>
-      <li><strong>Concurrency Repair &amp; Synchronization:</strong> Identifying atomicity violations and synthesizing minimal synchronization primitives (see <a href="/PSynSyn.html">PSynSyn</a>).</li>
-      <li><strong>API &amp; Component Composition:</strong> Synthesizing glue code across typed object libraries using type-directed search and example constraints.</li>
+      <li><strong>Program Sketching:</strong> Developers write high-level structural templates while an <a href="/articles/smt-solvers-guide.html">SMT solver</a> solves subtle bit-level masks, boundary conditions, or index arithmetic.</li>
+      <li><strong>Concurrency Repair &amp; Synchronization:</strong> Detecting atomicity violations and synthesizing minimal lock scopes (see <a href="/PSynSyn.html">PSynSyn</a>).</li>
+      <li><strong>Type-Directed API Composition:</strong> Searching typed method signatures and input-output examples to synthesize boilerplate glue code across large object-oriented frameworks.</li>
     </ul>
-    <p>For related concurrency topics, review <a href="/articles/lock-free-data-structures.html">Lock-Free Algorithms &amp; CAS Loops</a> and the <a href="/psy2009/">PSY 2009 overview</a>.</p></div></main>
-  <footer>
-    <div class="container foot-row">
-      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
-      <div class="foot-links">
-        <a href="/about.html">About</a>
-        <a href="/articles/verification-reading-list.html">References</a>
-        <a href="/privacy.html">Privacy</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+    <h2>Explore Related PSY Editions &amp; Concurrency References</h2>
+    <p>Trace the complete progression across <a href="/psy2009/">PSY 2009</a>, <a href="/psy2011/">PSY 2011</a>, and <a href="/psy2013/">PSY 2013</a>, or study concurrent data structures in <a href="/articles/lock-free-data-structures.html">Lock-Free Algorithms &amp; CAS Loops</a>.</p>
+  </div></main>
+  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
+</body></html>
