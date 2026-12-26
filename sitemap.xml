@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://practicalsynthesis.org/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/psy2009/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/psy2012/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/fender/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/PSynSyn.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/about.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/privacy.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/articles/relaxed-memory-models.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/articles/reactive-synthesis-ltl.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/articles/static-analysis-soundness.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/articles/lock-free-data-structures.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/articles/smt-solvers-guide.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://practicalsynthesis.org/articles/verification-reading-list.html</loc><lastmod>2026-12-26</lastmod></url>
+</urlset>

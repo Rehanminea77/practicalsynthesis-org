@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical Synthesis — Program Synthesis, Concurrency &amp; Formal Verification Archive</title>
+  <meta name="description" content="Computer science reference portal covering Practical Synthesis workshops (PSY), automatic memory fence synthesis (Fender), parallel synchronization (PSynSyn), and relaxed memory models.">
+  <link rel="canonical" href="https://practicalsynthesis.org/">
+  <meta property="og:title" content="Practical Synthesis — Program Synthesis, Concurrency &amp; Formal Verification Archive">
+  <meta property="og:description" content="Computer science reference portal covering Practical Synthesis workshops (PSY), automatic memory fence synthesis (Fender), parallel synchronization (PSynSyn), and relaxed memory models.">
+  <meta property="og:url" content="https://practicalsynthesis.org/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Practical Synthesis", "url": "https://practicalsynthesis.org/"}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
+      <nav class="top-nav" aria-label="Main"><a href="/" aria-current="page">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
+    </div>
+  </header>
+  <main><div class="container"><h1>Practical Synthesis for Concurrent &amp; Verified Systems</h1>
+    <div class="abstract">
+      <p><strong>PracticalSynthesis.org</strong> preserves technical reference documentation on program synthesis, automatic synchronization, and formal verification for concurrent software—covering the <em>International Workshop on Practical Synthesis (PSY)</em> series, memory fence synthesis (<em>Fender</em>), and modern SMT-guided verification methods.</p>
+    </div>
+
+    <h2>Historical Workshop &amp; Research Archives</h2>
+    <div class="cards">
+      <article class="box">
+        <span class="tag">Workshop Series</span>
+        <h3><a href="/psy2009/">PSY 2009 — Practical Synthesis</a></h3>
+        <p>Overview of reactive synthesis, LTL specification fragments, and early concurrent program synthesis foundations.</p>
+      </article>
+      <article class="box">
+        <span class="tag">ECOOP Co-Located</span>
+        <h3><a href="/psy2012/">PSY 2012 — Synthesis &amp; Objects</a></h3>
+        <p>Workshop themes co-located with ECOOP 2012: object-oriented synthesis, lock-free structures, and modular proofs.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Memory Models</span>
+        <h3><a href="/fender/">Fender — Fence Synthesis</a></h3>
+        <p>Automatic memory fence insertion and refinement propagation under TSO, PSO, and relaxed hardware memory models.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Concurrency</span>
+        <h3><a href="/PSynSyn.html">PSynSyn — Parallel Synchronization</a></h3>
+        <p>Synthesizing fine-grained synchronization primitives to eliminate race conditions without sacrificing throughput.</p>
+      </article>
+    </div>
+
+    <h2>Technical Reference Monographs</h2>
+    <div class="cards">
+      <article class="box">
+        <span class="tag">Hardware &amp; JVM</span>
+        <h3><a href="/articles/relaxed-memory-models.html">Relaxed Memory Models Explained</a></h3>
+        <p>How store buffers in x86-TSO, ARM, and the Java Memory Model reorder reads and writes—and when fences are required.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Automata</span>
+        <h3><a href="/articles/reactive-synthesis-ltl.html">Reactive Synthesis &amp; GR(1)</a></h3>
+        <p>Why general LTL synthesis is doubly exponential and how Generalized Reactivity(1) made controller synthesis tractable.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Verification</span>
+        <h3><a href="/articles/static-analysis-soundness.html">Abstract Interpretation &amp; Soundness</a></h3>
+        <p>Balancing precision, abstract domains, and scalability when proving absence of runtime errors in systems software.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Algorithms</span>
+        <h3><a href="/articles/lock-free-data-structures.html">Lock-Free Algorithms &amp; CAS Loops</a></h3>
+        <p>Compare-and-swap primitives, the ABA hazard, epoch-based reclamation, and linearizability proofs.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Solvers</span>
+        <h3><a href="/articles/smt-solvers-guide.html">SMT Solvers in Modern Verification</a></h3>
+        <p>Using Z3 and CVC5 for bounded model checking, counterexample-guided inductive synthesis (CEGIS), and invariant discovery.</p>
+      </article>
+      <article class="box">
+        <span class="tag">Curated Index</span>
+        <h3><a href="/articles/verification-reading-list.html">Essential Formal Methods Reading List</a></h3>
+        <p>Key foundational papers and open textbooks on concurrency verification, model checking, and synthesis.</p>
+      </article>
+    </div></div></main>
+  <footer>
+    <div class="container foot-row">
+      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/articles/verification-reading-list.html">References</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

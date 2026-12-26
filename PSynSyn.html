@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSynSyn — Parallel Synchronization Synthesis Reference | Practical Synthesis</title>
+  <meta name="description" content="Technical overview of PSynSyn: synthesizing correct, fine-grained synchronization and atomic sections for shared-memory concurrent programs.">
+  <link rel="canonical" href="https://practicalsynthesis.org/PSynSyn.html">
+  <meta property="og:title" content="PSynSyn — Parallel Synchronization Synthesis Reference | Practical Synthesis">
+  <meta property="og:description" content="Technical overview of PSynSyn: synthesizing correct, fine-grained synchronization and atomic sections for shared-memory concurrent programs.">
+  <meta property="og:url" content="https://practicalsynthesis.org/PSynSyn.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
+      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html" aria-current="page">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
+    </div>
+  </header>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / PSynSyn</div>
+    <h1>PSynSyn: Synchronization Synthesis for Concurrent Programs</h1>
+    <div class="meta">Program Synthesis · Mutual Exclusion &amp; Deadlock Avoidance</div>
+    <p><strong>PSynSyn</strong> explores automated synthesis of synchronization mechanisms—such as fine-grained locks, atomic regions, and ordering constraints—given a sequential or unsynchronized multi-threaded program together with a formal safety specification.</p>
+    <h2>Why Manual Synchronization Fails at Scale</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Approach</th><th>Primary Strength</th><th>Engineering Failure Mode</th></tr></thead>
+      <tbody>
+        <tr><td>Coarse-Grained Global Lock</td><td>Trivial to prove race-free</td><td>Severe contention bottleneck across CPU cores</td></tr>
+        <tr><td>Hand-Tuned Fine-Grained Locks</td><td>High parallel throughput</td><td>Subtle lock-order inversions causing deadlocks or missed races</td></tr>
+        <tr><td>Synthesized Synchronization</td><td>Formal safety guarantees + minimal locking</td><td>State-space explosion requiring abstraction &amp; modular decomposition</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Key Synthesis Loop</h2>
+    <p>Synchronization synthesizers pair an abstract verifier (checking whether any interleaving breaches invariants) with a constraint generator that adds lock acquisitions or memory barriers only along interfering schedules—avoiding over-synchronization while preventing cyclic wait graphs. See also <a href="/fender/">Fender (Memory Fence Synthesis)</a> and <a href="/articles/static-analysis-soundness.html">Abstract Interpretation</a>.</p></div></main>
+  <footer>
+    <div class="container foot-row">
+      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/articles/verification-reading-list.html">References</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
