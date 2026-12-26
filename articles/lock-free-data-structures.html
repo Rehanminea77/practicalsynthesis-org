@@ -3,43 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lock-Free Data Structures, CAS Loops &amp; the ABA Problem | Practical Synthesis</title>
-  <meta name="description" content="A concise engineering guide to atomic compare-and-swap loops, Treiber stacks, Michael-Scott queues, and safe memory reclamation.">
+  <title>Lock-Free Data Structures, CAS Loops &amp; the ABA Hazard</title>
+  <meta name="description" content="Engineering guide to atomic compare-and-swap loops, Treiber stacks, linearizability, and safe memory reclamation via hazard or epoch pointers.">
   <link rel="canonical" href="https://practicalsynthesis.org/articles/lock-free-data-structures.html">
-  <meta property="og:title" content="Lock-Free Data Structures, CAS Loops &amp; the ABA Problem | Practical Synthesis">
-  <meta property="og:description" content="A concise engineering guide to atomic compare-and-swap loops, Treiber stacks, Michael-Scott queues, and safe memory reclamation.">
+  <meta property="og:title" content="Lock-Free Data Structures, CAS Loops &amp; the ABA Hazard">
+  <meta property="og:description" content="Engineering guide to atomic compare-and-swap loops, Treiber stacks, linearizability, and safe memory reclamation via hazard or epoch pointers.">
   <meta property="og:url" content="https://practicalsynthesis.org/articles/lock-free-data-structures.html">
   <meta property="og:type" content="article">
+  <meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/style.css">
-  
+  <link rel="alternate" type="text/markdown" href="/llms.txt">
+  <link rel="ard" href="/.well-known/ard.json">
+  <link rel="stylesheet" href="/style.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/articles/lock-free-data-structures.html#webpage","url":"https://practicalsynthesis.org/articles/lock-free-data-structures.html","name":"Lock-Free Data Structures, CAS Loops & the ABA Hazard","description":"Engineering guide to atomic compare-and-swap loops, Treiber stacks, linearizability, and safe memory reclamation via hazard or epoch pointers.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/articles/lock-free-data-structures.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-15"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/articles/lock-free-data-structures.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"Lock-Free Data Structures, CAS Loops & the ABA Hazard","item":"https://practicalsynthesis.org/articles/lock-free-data-structures.html"}]}]}</script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
-      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
-    </div>
-  </header>
+  <header class="masthead"><div class="container masthead-inner"><a class="site-title" href="/">Practical<span>Synthesis</span>.org</a><nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav></div></header>
   <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Articles</div><h1>Lock-Free Data Structures &amp; CAS Loops</h1>
-     <div class="meta">Concurrent Algorithms · Linearizability</div>
-     <p>A data structure is <strong>lock-free</strong> if, across any schedule, at least one thread makes system-wide progress in a finite number of steps—even if other threads are descheduled mid-operation.</p>
-     <h2>Compare-And-Swap (CAS) &amp; the ABA Hazard</h2>
+     <time class="meta" datetime="2026-12-15">Updated: December 15, 2026 &middot; Concurrent Algorithms &amp; Linearizability</time>
+     <div class="abstract"><p>A concurrent data structure is <strong>lock-free</strong> if, under any thread schedule, at least one thread completes its operation in a finite number of steps—even if competing threads stall or get descheduled mid-update.</p></div>
+     <h2>How Does Compare-And-Swap (CAS) Power a Treiber Stack?</h2>
+     <p>Lock-free collections replace mutual-exclusion locks with optimistic atomic compare-and-swap retry loops that commit state pointers only if no competing thread modified the head concurrently.</p>
      <pre><code>// Treiber Lock-Free Stack Push
 do {
   oldHead = stack.head.load(acquire);
   newNode-&gt;next = oldHead;
 } while (!stack.head.compare_exchange_weak(oldHead, newNode, release, relaxed));</code></pre>
-     <p>In languages without garbage collection, a naive lock-free pop suffers from the <strong>ABA problem</strong>: Thread 1 reads head pointer <code>A</code>, gets paused while Thread 2 pops <code>A</code>, frees it, reallocates a new node at the same address <code>A</code>, and pushes it back. Thread 1's CAS succeeds on a stale structure. Production designs solve this using <strong>tagged pointers</strong>, <strong>hazard pointers</strong>, or <strong>epoch-based reclamation (EBR)</strong>.</p></div></main>
-  <footer>
-    <div class="container foot-row">
-      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
-      <div class="foot-links">
-        <a href="/about.html">About</a>
-        <a href="/articles/verification-reading-list.html">References</a>
-        <a href="/privacy.html">Privacy</a>
-      </div>
-    </div>
-  </footer>
+     <h2>What Is the ABA Problem and How Do Systems Solve It?</h2>
+     <p>In languages without tracing garbage collection (C, C++, Rust), a naive lock-free pop risks the <strong>ABA hazard</strong>: Thread 1 reads head pointer <code>A</code>, pauses while Thread 2 pops <code>A</code>, frees its memory, reallocates a brand-new node at identical address <code>A</code>, and pushes it back. Thread 1's CAS succeeds against a corrupted successor pointer. Production runtimes prevent ABA corruption using <strong>versioned tagged pointers</strong>, <strong>hazard pointers</strong>, or <strong>epoch-based reclamation (EBR)</strong>, verified under <a href="/articles/relaxed-memory-models.html">Relaxed Memory Models</a>.</p></div></main>
+  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
 </body>
 </html>
