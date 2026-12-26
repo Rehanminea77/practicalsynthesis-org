@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relaxed Memory Models: TSO, ARM &amp; the Java Memory Model | Practical Synthesis</title>
+  <meta name="description" content="Understand store buffers, write-to-read reordering, acquire-release semantics, and memory fences across x86, ARM, and the JVM.">
+  <link rel="canonical" href="https://practicalsynthesis.org/articles/relaxed-memory-models.html">
+  <meta property="og:title" content="Relaxed Memory Models: TSO, ARM &amp; the Java Memory Model | Practical Synthesis">
+  <meta property="og:description" content="Understand store buffers, write-to-read reordering, acquire-release semantics, and memory fences across x86, ARM, and the JVM.">
+  <meta property="og:url" content="https://practicalsynthesis.org/articles/relaxed-memory-models.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
+      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
+    </div>
+  </header>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Articles</div><h1>Relaxed Memory Models: TSO, ARM &amp; the JVM</h1>
+     <div class="meta">Systems Architecture · Concurrency Fundamentals</div>
+     <p>Most programmers intuitively reason about multi-threaded code using <em>Sequential Consistency</em> (SC): every thread's instructions appear to execute in program order, interleaved cleanly on a single global timeline. Real CPUs abandon strict SC to hide main-memory latency.</p>
+     <h2>Hardware Ordering Hierarchy</h2>
+     <div class="table-wrap"><table>
+       <thead><tr><th>Model</th><th>Example CPUs</th><th>Permitted Reorderings</th></tr></thead>
+       <tbody>
+         <tr><td>Total Store Order (TSO)</td><td>x86 / x86-64</td><td>Store &rarr; Load (via FIFO store buffer)</td></tr>
+         <tr><td>Partial Store Order (PSO)</td><td>SPARC PSO</td><td>Store &rarr; Load and Store &rarr; Store</td></tr>
+         <tr><td>Weak / Relaxed</td><td>ARMv8, POWER, RISC-V</td><td>Load/Store reordering in all directions without barriers</td></tr>
+       </tbody>
+     </table></div>
+     <h2>Practical Takeaways for Engineers</h2>
+     <ul>
+       <li>In Java (JMM), declaring a shared flag <code>volatile</code> inserts the happens-before edges necessary to prevent stale cached reads.</li>
+       <li>In C++11 and Rust, prefer <code>memory_order_acquire</code> / <code>memory_order_release</code> pairs for producer-consumer handoffs, reserving <code>seq_cst</code> for multi-variable synchronization invariants like Dekker's test (see <a href="/fender/">Fender</a>).</li>
+     </ul></div></main>
+  <footer>
+    <div class="container foot-row">
+      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/articles/verification-reading-list.html">References</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
