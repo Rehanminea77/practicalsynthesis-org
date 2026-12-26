@@ -1,57 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PSynSyn — Parallel Synchronization Synthesis Reference</title>
-  <meta name="description" content="Technical guide to PSynSyn: synthesizing minimal locks, atomic sections, and deadlock-free synchronization for shared-memory concurrent programs.">
-  <link rel="canonical" href="https://practicalsynthesis.org/PSynSyn.html">
-  <meta property="og:title" content="PSynSyn — Parallel Synchronization Synthesis Reference">
-  <meta property="og:description" content="Technical guide to PSynSyn: synthesizing minimal locks, atomic sections, and deadlock-free synchronization for shared-memory concurrent programs.">
-  <meta property="og:url" content="https://practicalsynthesis.org/PSynSyn.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="alternate" type="text/markdown" href="/llms.txt">
-  <link rel="ard" href="/.well-known/ard.json">
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/PSynSyn.html#webpage","url":"https://practicalsynthesis.org/PSynSyn.html","name":"PSynSyn — Parallel Synchronization Synthesis Reference","description":"Technical guide to PSynSyn: synthesizing minimal locks, atomic sections, and deadlock-free synchronization for shared-memory concurrent programs.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/PSynSyn.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-19"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/PSynSyn.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"PSynSyn","item":"https://practicalsynthesis.org/PSynSyn.html"}]}]}</script>
-</head>
-<body>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
-      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html" aria-current="page">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav>
-    </div>
-  </header>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSynSyn: Parallel Synchronization Synthesis Notes</title><meta name="description" content="Reference overview of PSynSyn: synthesizing minimal locks, atomic regions, and deadlock-free synchronization for shared-memory concurrent code."><link rel="canonical" href="https://practicalsynthesis.org/PSynSyn.html">
+  <meta property="og:title" content="PSynSyn: Parallel Synchronization Synthesis Notes"><meta property="og:description" content="Reference overview of PSynSyn: synthesizing minimal locks, atomic regions, and deadlock-free synchronization for shared-memory concurrent code."><meta property="og:url" content="https://practicalsynthesis.org/PSynSyn.html"><meta property="og:type" content="article"><meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/PSynSyn.html#webpage","url":"https://practicalsynthesis.org/PSynSyn.html","name":"PSynSyn: Parallel Synchronization Synthesis Notes","description":"Reference overview of PSynSyn: synthesizing minimal locks, atomic regions, and deadlock-free synchronization for shared-memory concurrent code.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/PSynSyn.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-19"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/PSynSyn.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"PSynSyn","item":"https://practicalsynthesis.org/PSynSyn.html"}]}]}</script>
+</head><body>
+  <header class="masthead"><div class="container masthead-inner"><a class="site-title" href="/">Practical<span>Synthesis</span>.org</a><nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html" aria-current="page">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav></div></header>
   <main><div class="container"><div class="crumb"><a href="/">Archive</a> / PSynSyn</div>
-    <h1>PSynSyn: Synchronization Synthesis for Concurrent Programs</h1>
-    <time class="meta" datetime="2026-12-19">Archive Reference Updated: December 19, 2026 &middot; Program Synthesis &amp; Concurrency</time>
-    <div class="abstract"><p><strong>PSynSyn</strong> investigates automated synthesis of synchronization mechanisms—fine-grained locks, atomic regions, and ordering constraints—starting from an unsynchronized concurrent program paired with a formal safety invariant.</p></div>
-    <h2>Why Does Manual Synchronization Break Down at Scale?</h2>
-    <p>Engineers face a harsh trade-off between coarse global locking that kills multicore speedup and intricate hand-crafted fine-grained locking that invites subtle race conditions and cyclic deadlocks.</p>
+    <h1>PSynSyn: Synchronization Synthesis for Concurrent Code</h1>
+    <p><strong>PSynSyn</strong> studies automated placement of synchronization primitives (fine-grained locks, atomic sections, and ordering constraints) given an unsynchronized multithreaded program and a formal safety specification.</p>
+    <h2>Trade-Offs in Manual vs. Synthesized Locking</h2>
     <div class="table-scroll"><table>
-      <thead><tr><th>Approach</th><th>Primary Strength</th><th>Engineering Failure Mode</th></tr></thead>
+      <thead><tr><th>Strategy</th><th>Advantage</th><th>Common Failure Mode</th></tr></thead>
       <tbody>
-        <tr><td>Coarse-Grained Global Lock</td><td>Trivial to prove race-free</td><td>Severe contention bottleneck across CPU cores</td></tr>
-        <tr><td>Hand-Tuned Fine-Grained Locks</td><td>High parallel throughput</td><td>Subtle lock-order inversions causing deadlocks or missed races</td></tr>
-        <tr><td>Synthesized Synchronization</td><td>Formal safety guarantees + minimal locking</td><td>State-space explosion requiring abstraction &amp; modular proofs</td></tr>
+        <tr><td>Single Global Lock</td><td>Simple to reason about</td><td>Heavy contention kills multicore scaling</td></tr>
+        <tr><td>Manual Fine-Grained Locks</td><td>Good parallel throughput</td><td>Lock-order inversions, deadlocks, or missed races</td></tr>
+        <tr><td>Synthesized Synchronization</td><td>Safety checked automatically with minimal locking</td><td>State explosion requires abstraction and modularity</td></tr>
       </tbody>
     </table></div>
-    <h2>How Does the Synchronization Synthesis Loop Avoid Deadlocks?</h2>
-    <p>Synchronization synthesizers pair an abstract verifier (which tests whether any thread interleaving violates assertions) with a constraint generator that introduces atomic scopes or lock edges only along interfering transitions while enforcing a strict acyclic lock hierarchy. Pair this reference with <a href="/fender/">Fender (Memory Fence Synthesis)</a> and <a href="/articles/static-analysis-soundness.html">Abstract Interpretation</a>.</p>
-</div></main>
-  <footer>
-    <div class="container foot-row">
-      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
-      <div class="foot-links">
-        <a href="/about.html">About</a>
-        <a href="/articles/verification-reading-list.html">References</a>
-        <a href="/privacy.html">Privacy</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+    <h2>Preventing Cyclic Deadlocks</h2>
+    <p>Synchronization synthesizers pair an abstract verifier (which checks whether any schedule breaks an invariant) with a constraint solver that restricts only interfering transitions while enforcing an acyclic lock acquisition order. See also <a href="/fender/">Fender</a> and <a href="/articles/static-analysis-soundness.html">Abstract Interpretation</a>.</p></div></main>
+  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &middot; Computer Science &amp; Program Synthesis Reference Notes</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
+</body></html>

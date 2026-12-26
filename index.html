@@ -1,69 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Practical Synthesis — Program Synthesis &amp; Concurrency Docs</title>
-  <meta name="description" content="Computer science reference archive on Practical Synthesis workshops (PSY 2009–2013), Fender memory fence synthesis, PSynSyn, and verification.">
-  <link rel="canonical" href="https://practicalsynthesis.org/">
-  <meta property="og:title" content="Practical Synthesis — Program Synthesis &amp; Concurrency Docs">
-  <meta property="og:description" content="Computer science reference archive on Practical Synthesis workshops (PSY 2009–2013), Fender memory fence synthesis, PSynSyn, and verification.">
-  <meta property="og:url" content="https://practicalsynthesis.org/">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="alternate" type="text/markdown" href="/llms.txt">
-  <link rel="ard" href="/.well-known/ard.json">
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/#webpage","url":"https://practicalsynthesis.org/","name":"Practical Synthesis — Program Synthesis & Concurrency Docs","description":"Computer science reference archive on Practical Synthesis workshops (PSY 2009–2013), Fender memory fence synthesis, PSynSyn, and verification.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-26"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"}]},{"@type":"FAQPage","@id":"https://practicalsynthesis.org/#faq","mainEntity":[{"@type":"Question","name":"What is program synthesis in computer science?","acceptedAnswer":{"@type":"Answer","text":"Program synthesis automatically constructs executable code or synchronization primitives that satisfy a formal specification, shifting developer effort from manual low-level debugging to stating clear correctness invariants."}},{"@type":"Question","name":"Why is automatic memory fence synthesis important on modern CPUs?","acceptedAnswer":{"@type":"Answer","text":"Modern processors such as x86-TSO and ARM reorder writes and reads via store buffers. Automatic tools like Fender compute the minimal memory barriers required to restore safety invariants without crippling multicore throughput."}},{"@type":"Question","name":"What were the PSY 2009–2013 workshops?","acceptedAnswer":{"@type":"Answer","text":"The Practical Synthesis (PSY) workshop series convened formal verification and programming-languages researchers to build scalable synthesis tools for reactive controllers, concurrent objects, and syntax-guided synthesis."}}]}]}</script>
-</head>
-<body>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
-      <nav class="top-nav" aria-label="Main"><a href="/" aria-current="page">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav>
-    </div>
-  </header>
-  <main><div class="container"><h1>Practical Synthesis for Concurrent &amp; Verified Systems</h1>
-    <div class="abstract"><p><strong>PracticalSynthesis.org</strong> preserves technical reference documentation on program synthesis, automatic synchronization, and formal verification for concurrent software—covering the <em>International Workshop on Practical Synthesis (PSY 2009–2013)</em> series, memory fence synthesis (<em>Fender</em>), parallel synchronization (<em>PSynSyn</em>), and SMT-guided verification monographs.</p></div>
-    <h2>What Historical Workshops &amp; Synthesis Projects Are Archived Here?</h2>
-    <p>Between 2009 and 2013, formal methods researchers moved program synthesis from purely theoretical automata proofs toward automated concurrency tools. Each archival reference below summarizes core workshop themes, verification loops, and enduring engineering insights.</p>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical Synthesis: Program Synthesis &amp; Concurrency Archive</title><meta name="description" content="Computer science reference notes on the Practical Synthesis workshops (PSY 2009-2013), Fender memory fence synthesis, PSynSyn, and verification."><link rel="canonical" href="https://practicalsynthesis.org/">
+  <meta property="og:title" content="Practical Synthesis: Program Synthesis &amp; Concurrency Archive"><meta property="og:description" content="Computer science reference notes on the Practical Synthesis workshops (PSY 2009-2013), Fender memory fence synthesis, PSynSyn, and verification."><meta property="og:url" content="https://practicalsynthesis.org/"><meta property="og:type" content="article"><meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/#webpage","url":"https://practicalsynthesis.org/","name":"Practical Synthesis: Program Synthesis & Concurrency Archive","description":"Computer science reference notes on the Practical Synthesis workshops (PSY 2009-2013), Fender memory fence synthesis, PSynSyn, and verification.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-26"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"}]}]}</script>
+</head><body>
+  <header class="masthead"><div class="container masthead-inner"><a class="site-title" href="/">Practical<span>Synthesis</span>.org</a><nav class="top-nav" aria-label="Main"><a href="/" aria-current="page">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav></div></header>
+  <main><div class="container"><h1>Practical Synthesis for Concurrent Software</h1>
+    <div class="lead-note"><p><strong>PracticalSynthesis.org</strong> collects archival notes and study summaries on program synthesis, automatic synchronization, and formal verification. The pages below cover the <em>Workshop on Practical Synthesis (PSY 2009 to 2013)</em>, memory fence inference (<em>Fender</em>), parallel synchronization (<em>PSynSyn</em>), and core concurrency verification background.</p></div>
+    <h2>Workshops and Research Projects</h2>
+    <p>From 2009 through 2013, a wave of verification and programming-languages papers tackled the gap between theoretical synthesis results and working concurrency tools. Each entry below summarizes the problem setting and main techniques.</p>
     <div class="table-scroll"><table>
-      <thead><tr><th>Archive Entry</th><th>Primary Research Focus</th><th>Key Verification Mechanism</th></tr></thead>
+      <thead><tr><th>Entry</th><th>Topic Area</th><th>Core Technique</th></tr></thead>
       <tbody>
-        <tr><td><a href="/psy2009/">PSY 2009</a></td><td>Reactive synthesis &amp; concurrency foundations</td><td>GR(1) temporal logic games &amp; CEGIS</td></tr>
-        <tr><td><a href="/psy2011/">PSY 2011</a></td><td>Bounded synthesis &amp; sketch-based synchronization</td><td>Counterexample-guided sketch completion</td></tr>
-        <tr><td><a href="/psy2012/">PSY 2012 (ECOOP)</a></td><td>Object-oriented synthesis &amp; modular API glue</td><td>Type-directed search &amp; SMT holes</td></tr>
-        <tr><td><a href="/psy2013/">PSY 2013</a></td><td>Syntax-Guided Synthesis (SyGuS) transition</td><td>Grammar-constrained SMT synthesis</td></tr>
-        <tr><td><a href="/fender/">Fender</a></td><td>Automatic memory fence synthesis</td><td>Refinement propagation under TSO/PSO</td></tr>
-        <tr><td><a href="/PSynSyn.html">PSynSyn</a></td><td>Parallel synchronization synthesis</td><td>Minimal locking &amp; deadlock avoidance</td></tr>
+        <tr><td><a href="/psy2009/">PSY 2009</a></td><td>Reactive synthesis and concurrency foundations</td><td>GR(1) temporal games and CEGIS</td></tr>
+        <tr><td><a href="/psy2011/">PSY 2011</a></td><td>Bounded synthesis and sketch completion</td><td>Counterexample-guided repair</td></tr>
+        <tr><td><a href="/psy2012/">PSY 2012 (ECOOP)</a></td><td>Object-oriented sketching and API glue</td><td>Type-directed search with SMT holes</td></tr>
+        <tr><td><a href="/psy2013/">PSY 2013</a></td><td>Syntax-Guided Synthesis (SyGuS)</td><td>Grammar-constrained SMT solving</td></tr>
+        <tr><td><a href="/fender/">Fender</a></td><td>Automatic memory fence placement</td><td>Refinement propagation under TSO/PSO</td></tr>
+        <tr><td><a href="/PSynSyn.html">PSynSyn</a></td><td>Parallel synchronization synthesis</td><td>Minimal locking and deadlock freedom</td></tr>
       </tbody>
     </table></div>
-    <h2>Which Technical Monographs Cover Modern Concurrency &amp; Formal Methods?</h2>
-    <p>Systems engineers and graduate researchers can pair the workshop archives above with six structured technical monographs explaining hardware memory models, lock-free algorithms, abstract interpretation, and modern SMT solvers.</p>
+    <h2>Background Study Notes</h2>
+    <p>Short introductory notes for students and engineers reading the concurrency verification and synthesis literature.</p>
     <div class="cards">
-      <article class="box"><span class="tag">Hardware &amp; JVM</span><h3><a href="/articles/relaxed-memory-models.html">Relaxed Memory Models Explained</a></h3><p>How store buffers in x86-TSO, ARM, and the Java Memory Model reorder reads and writes—and when fences are mandatory.</p></article>
-      <article class="box"><span class="tag">Automata</span><h3><a href="/articles/reactive-synthesis-ltl.html">Reactive Synthesis &amp; GR(1)</a></h3><p>Why general LTL synthesis is doubly exponential and how Generalized Reactivity(1) made controller synthesis tractable.</p></article>
-      <article class="box"><span class="tag">Verification</span><h3><a href="/articles/static-analysis-soundness.html">Abstract Interpretation &amp; Soundness</a></h3><p>Balancing precision, abstract domains, and scalability when proving absence of runtime errors in systems software.</p></article>
-      <article class="box"><span class="tag">Algorithms</span><h3><a href="/articles/lock-free-data-structures.html">Lock-Free Algorithms &amp; CAS Loops</a></h3><p>Compare-and-swap primitives, the ABA hazard, epoch-based reclamation, and linearizability proofs.</p></article>
-      <article class="box"><span class="tag">Solvers</span><h3><a href="/articles/smt-solvers-guide.html">SMT Solvers in Modern Verification</a></h3><p>Using Z3 and CVC5 for bounded model checking, CEGIS loops, and inductive invariant discovery.</p></article>
-      <article class="box"><span class="tag">Curated Index</span><h3><a href="/articles/verification-reading-list.html">Essential Formal Methods Reading List</a></h3><p>Foundational papers and textbooks on concurrency verification, model checking, and program synthesis.</p></article>
-    </div>
-    <time class="meta" datetime="2026-12-26">Archive updated: December 26, 2026 &middot; PracticalSynthesis.org Editorial Archive</time>
-<section><h2>Frequently Asked Questions</h2><details open><summary>What is program synthesis in computer science?</summary><p>Program synthesis automatically constructs executable code or synchronization primitives that satisfy a formal specification, shifting developer effort from manual low-level debugging to stating clear correctness invariants.</p></details>
-<details><summary>Why is automatic memory fence synthesis important on modern CPUs?</summary><p>Modern processors such as x86-TSO and ARM reorder writes and reads via store buffers. Automatic tools like Fender compute the minimal memory barriers required to restore safety invariants without crippling multicore throughput.</p></details>
-<details><summary>What were the PSY 2009–2013 workshops?</summary><p>The Practical Synthesis (PSY) workshop series convened formal verification and programming-languages researchers to build scalable synthesis tools for reactive controllers, concurrent objects, and syntax-guided synthesis.</p></details></section></div></main>
-  <footer>
-    <div class="container foot-row">
-      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
-      <div class="foot-links">
-        <a href="/about.html">About</a>
-        <a href="/articles/verification-reading-list.html">References</a>
-        <a href="/privacy.html">Privacy</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+      <article class="box"><span class="tag">Memory Models</span><h3><a href="/articles/relaxed-memory-models.html">Relaxed Memory Models</a></h3><p>How store buffers on x86-TSO, ARM, and the JVM reorder reads and writes, and when memory barriers are needed.</p></article>
+      <article class="box"><span class="tag">Temporal Logic</span><h3><a href="/articles/reactive-synthesis-ltl.html">Reactive Synthesis &amp; GR(1)</a></h3><p>Why unrestricted LTL synthesis blows up doubly exponentially and how GR(1) made controller synthesis practical.</p></article>
+      <article class="box"><span class="tag">Static Analysis</span><h3><a href="/articles/static-analysis-soundness.html">Abstract Interpretation</a></h3><p>Intervals, octagons, polyhedra, and widening operators for proving absence of runtime errors.</p></article>
+      <article class="box"><span class="tag">Concurrency</span><h3><a href="/articles/lock-free-data-structures.html">Lock-Free Algorithms &amp; CAS</a></h3><p>Compare-and-swap loops, Treiber stacks, the ABA hazard, and safe memory reclamation.</p></article>
+      <article class="box"><span class="tag">Solvers</span><h3><a href="/articles/smt-solvers-guide.html">SMT Solvers &amp; CEGIS</a></h3><p>Using Z3 and CVC5 in counterexample-guided synthesis loops and bounded model checking.</p></article>
+      <article class="box"><span class="tag">Bibliography</span><h3><a href="/articles/verification-reading-list.html">Formal Methods Reading List</a></h3><p>Standard textbooks and frequently cited papers on model checking, memory models, and synthesis.</p></article>
+    </div></div></main>
+  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &middot; Computer Science &amp; Program Synthesis Reference Notes</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
+</body></html>
