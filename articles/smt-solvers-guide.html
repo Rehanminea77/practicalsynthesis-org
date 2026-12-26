@@ -1,38 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SMT Solvers &amp; CEGIS Loops in Software Verification</title>
-  <meta name="description" content="How Satisfiability Modulo Theories solvers like Z3 and CVC5 power bounded model checking, CEGIS loops, and syntax-guided synthesis.">
-  <link rel="canonical" href="https://practicalsynthesis.org/articles/smt-solvers-guide.html">
-  <meta property="og:title" content="SMT Solvers &amp; CEGIS Loops in Software Verification">
-  <meta property="og:description" content="How Satisfiability Modulo Theories solvers like Z3 and CVC5 power bounded model checking, CEGIS loops, and syntax-guided synthesis.">
-  <meta property="og:url" content="https://practicalsynthesis.org/articles/smt-solvers-guide.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="alternate" type="text/markdown" href="/llms.txt">
-  <link rel="ard" href="/.well-known/ard.json">
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/articles/smt-solvers-guide.html#webpage","url":"https://practicalsynthesis.org/articles/smt-solvers-guide.html","name":"SMT Solvers & CEGIS Loops in Software Verification","description":"How Satisfiability Modulo Theories solvers like Z3 and CVC5 power bounded model checking, CEGIS loops, and syntax-guided synthesis.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/articles/smt-solvers-guide.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-14"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/articles/smt-solvers-guide.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"SMT Solvers & CEGIS Loops in Software Verification","item":"https://practicalsynthesis.org/articles/smt-solvers-guide.html"}]}]}</script>
-</head>
-<body>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMT Solvers &amp; CEGIS in Verification</title><meta name="description" content="How SMT solvers like Z3 and CVC5 drive bounded model checking, counterexample-guided inductive synthesis (CEGIS), and SyGuS."><link rel="canonical" href="https://practicalsynthesis.org/articles/smt-solvers-guide.html">
+  <meta property="og:title" content="SMT Solvers &amp; CEGIS in Verification"><meta property="og:description" content="How SMT solvers like Z3 and CVC5 drive bounded model checking, counterexample-guided inductive synthesis (CEGIS), and SyGuS."><meta property="og:url" content="https://practicalsynthesis.org/articles/smt-solvers-guide.html"><meta property="og:type" content="article"><meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/articles/smt-solvers-guide.html#webpage","url":"https://practicalsynthesis.org/articles/smt-solvers-guide.html","name":"SMT Solvers & CEGIS in Verification","description":"How SMT solvers like Z3 and CVC5 drive bounded model checking, counterexample-guided inductive synthesis (CEGIS), and SyGuS.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/articles/smt-solvers-guide.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-14"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/articles/smt-solvers-guide.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"SMT Solvers & CEGIS in Verification","item":"https://practicalsynthesis.org/articles/smt-solvers-guide.html"}]}]}</script>
+</head><body>
   <header class="masthead"><div class="container masthead-inner"><a class="site-title" href="/">Practical<span>Synthesis</span>.org</a><nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav></div></header>
-  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Articles</div><h1>SMT Solvers &amp; CEGIS in Modern Verification</h1>
-     <time class="meta" datetime="2026-12-14">Updated: December 14, 2026 &middot; Automated Reasoning · Z3 &amp; CVC5</time>
-     <div class="abstract"><p><strong>Satisfiability Modulo Theories (SMT)</strong> extends Boolean SAT solvers with decision procedures for rich software theories—fixed-width bit-vectors, linear integer arithmetic, arrays, uninterpreted functions, and strings.</p></div>
-     <h2>How Does Counterexample-Guided Inductive Synthesis (CEGIS) Work?</h2>
-     <p>CEGIS couples two alternating SMT queries to synthesize provably correct expressions without enumerating every possible input space up front.</p>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Notes</div><h1>SMT Solvers &amp; CEGIS in Verification</h1>
+     <p><strong>Satisfiability Modulo Theories (SMT)</strong> extends Boolean SAT solving with built-in decision procedures for software theories: bit-vectors, linear integer arithmetic, arrays, uninterpreted functions, and strings.</p>
+     <h2>Counterexample-Guided Inductive Synthesis (CEGIS)</h2>
+     <p>Instead of searching every input up front, CEGIS alternates between two SMT queries:</p>
      <ol>
-       <li><strong>Synthesizer Phase:</strong> Solve for program parameters <code>p</code> that satisfy the specification on a small finite witness set <code>I</code>.</li>
-       <li><strong>Verifier Phase:</strong> Hold <code>p</code> fixed and query the solver for <em>any</em> counterexample input <code>x</code> violating the specification.</li>
-       <li><strong>Refinement Step:</strong> If the verifier returns <code>UNSAT</code>, <code>p</code> is formally verified across all inputs! Otherwise add <code>x</code> to <code>I</code> and repeat.</li>
+       <li><strong>Synthesize:</strong> Find candidate parameters <code>p</code> that satisfy the spec on a small finite witness set <code>I</code>.</li>
+       <li><strong>Verify:</strong> Hold <code>p</code> fixed and ask the solver for <em>any</em> input <code>x</code> that violates the spec.</li>
+       <li><strong>Refine:</strong> If the verifier returns <code>UNSAT</code>, <code>p</code> holds for all inputs. Otherwise add counterexample <code>x</code> to <code>I</code> and loop.</li>
      </ol>
-     <h2>Where Are Z3 and CVC5 Deployed Today?</h2>
-     <p>Modern solvers such as Microsoft Research's Z3 and Stanford/Iowa's CVC5 verify cloud IAM security policies, compiler peephole optimizations, cryptographic circuits, and <a href="/psy2013/">SyGuS</a> benchmarks.</p></div></main>
-  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
-</body>
-</html>
+     <p>Solvers such as Z3 and CVC5 run behind cloud IAM policy checkers, compiler peephole optimizers, cryptographic checks, and <a href="/psy2013/">SyGuS</a> benchmarks.</p></div></main>
+  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &middot; Computer Science &amp; Program Synthesis Reference Notes</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
+</body></html>

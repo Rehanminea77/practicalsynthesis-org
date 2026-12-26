@@ -1,38 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abstract Interpretation &amp; Soundness in Static Analysis</title>
-  <meta name="description" content="How abstract domains like intervals, octagons, and polyhedra allow verifiers to prove absence of overflows, null errors, and data races.">
-  <link rel="canonical" href="https://practicalsynthesis.org/articles/static-analysis-soundness.html">
-  <meta property="og:title" content="Abstract Interpretation &amp; Soundness in Static Analysis">
-  <meta property="og:description" content="How abstract domains like intervals, octagons, and polyhedra allow verifiers to prove absence of overflows, null errors, and data races.">
-  <meta property="og:url" content="https://practicalsynthesis.org/articles/static-analysis-soundness.html">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="alternate" type="text/markdown" href="/llms.txt">
-  <link rel="ard" href="/.well-known/ard.json">
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/articles/static-analysis-soundness.html#webpage","url":"https://practicalsynthesis.org/articles/static-analysis-soundness.html","name":"Abstract Interpretation & Soundness in Static Analysis","description":"How abstract domains like intervals, octagons, and polyhedra allow verifiers to prove absence of overflows, null errors, and data races.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/articles/static-analysis-soundness.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-16"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/articles/static-analysis-soundness.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"Abstract Interpretation & Soundness in Static Analysis","item":"https://practicalsynthesis.org/articles/static-analysis-soundness.html"}]}]}</script>
-</head>
-<body>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abstract Interpretation &amp; Soundness in Static Analysis</title><meta name="description" content="How intervals, octagons, polyhedra, and widening operators allow sound static analyzers to prove absence of overflows and race conditions."><link rel="canonical" href="https://practicalsynthesis.org/articles/static-analysis-soundness.html">
+  <meta property="og:title" content="Abstract Interpretation &amp; Soundness in Static Analysis"><meta property="og:description" content="How intervals, octagons, polyhedra, and widening operators allow sound static analyzers to prove absence of overflows and race conditions."><meta property="og:url" content="https://practicalsynthesis.org/articles/static-analysis-soundness.html"><meta property="og:type" content="article"><meta property="og:image" content="https://practicalsynthesis.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://practicalsynthesis.org/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://practicalsynthesis.org/#organization","name":"Practical Synthesis","url":"https://practicalsynthesis.org/","logo":{"@type":"ImageObject","@id":"https://practicalsynthesis.org/#logo","url":"https://practicalsynthesis.org/og-image.png"},"sameAs":["https://github.com/Rehanminea77/practicalsynthesis-org"]},{"@type":"WebSite","@id":"https://practicalsynthesis.org/#website","url":"https://practicalsynthesis.org/","name":"Practical Synthesis","publisher":{"@id":"https://practicalsynthesis.org/#organization"}},{"@type":"WebPage","@id":"https://practicalsynthesis.org/articles/static-analysis-soundness.html#webpage","url":"https://practicalsynthesis.org/articles/static-analysis-soundness.html","name":"Abstract Interpretation & Soundness in Static Analysis","description":"How intervals, octagons, polyhedra, and widening operators allow sound static analyzers to prove absence of overflows and race conditions.","isPartOf":{"@id":"https://practicalsynthesis.org/#website"},"breadcrumb":{"@id":"https://practicalsynthesis.org/articles/static-analysis-soundness.html#breadcrumb"},"datePublished":"2026-12-10","dateModified":"2026-12-16"},{"@type":"BreadcrumbList","@id":"https://practicalsynthesis.org/articles/static-analysis-soundness.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Archive","item":"https://practicalsynthesis.org/"},{"@type":"ListItem","position":2,"name":"Abstract Interpretation & Soundness in Static Analysis","item":"https://practicalsynthesis.org/articles/static-analysis-soundness.html"}]}]}</script>
+</head><body>
   <header class="masthead"><div class="container masthead-inner"><a class="site-title" href="/">Practical<span>Synthesis</span>.org</a><nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2011/">PSY 2011</a><a href="/psy2012/">PSY 2012</a><a href="/psy2013/">PSY 2013</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a></nav></div></header>
-  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Articles</div><h1>Abstract Interpretation &amp; Practical Soundness</h1>
-     <time class="meta" datetime="2026-12-16">Updated: December 16, 2026 &middot; Formal Verification &amp; Program Analysis</time>
-     <div class="abstract"><p>Dynamic testing demonstrates the presence of bugs on finite test inputs, whereas proving the absence of runtime failures across all executions requires mathematically sound over-approximation via <strong>Abstract Interpretation</strong> (Cousot &amp; Cousot, 1977).</p></div>
-     <h2>How Do Numerical Abstract Domains Balance Precision vs. Speed?</h2>
-     <p>Every static analyzer chooses an abstract lattice domain trading expressive relational invariants against worst-case memory and CPU complexity.</p>
-     <div class="table-scroll"><table><thead><tr><th>Abstract Domain</th><th>Tracked Invariant Form</th><th>Complexity</th><th>Typical Strength</th></tr></thead><tbody>
-       <tr><td>Intervals</td><td><code>a &le; x &le; b</code></td><td>Linear <code>O(n)</code></td><td>Fast numeric range &amp; overflow bounds</td></tr>
-       <tr><td>Octagons</td><td><code>&plusmn;x &plusmn; y &le; c</code></td><td>Cubic <code>O(n&sup3;)</code></td><td>Array index bounds like <code>i &lt; len</code></td></tr>
-       <tr><td>Convex Polyhedra</td><td>Arbitrary linear inequalities</td><td>Exponential</td><td>Complex multi-variable control invariants</td></tr>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Notes</div><h1>Abstract Interpretation &amp; Soundness</h1>
+     <p>Unit tests show that bugs exist on chosen inputs, while proving the absence of runtime failures across all executions requires over-approximating program states cleanly. <strong>Abstract Interpretation</strong> (Cousot &amp; Cousot, 1977) provides the lattice framework behind sound static analyzers.</p>
+     <h2>Common Numerical Domains</h2>
+     <div class="table-scroll"><table><thead><tr><th>Domain</th><th>Constraint Shape</th><th>Cost</th><th>Good For</th></tr></thead><tbody>
+       <tr><td>Intervals</td><td><code>a &le; x &le; b</code></td><td>Linear <code>O(n)</code></td><td>Fast numeric bounds and overflow checks</td></tr>
+       <tr><td>Octagons</td><td><code>&plusmn;x &plusmn; y &le; c</code></td><td>Cubic <code>O(n&sup3;)</code></td><td>Array index invariants such as <code>i &lt; n</code></td></tr>
+       <tr><td>Polyhedra</td><td>Arbitrary linear inequalities</td><td>Exponential</td><td>Tight relational bounds in small loops</td></tr>
      </tbody></table></div>
-     <h2>Why Are Widening Operators Needed for Loops?</h2>
-     <p>Without widening, analyzing unbounded loops can climb infinite ascending lattice chains forever. Widening extrapolates stable upper bounds in finitely many iterations, allowing verifiers like Astrée and synchronization tools like <a href="/PSynSyn.html">PSynSyn</a> to prove safety on avionics and kernel code.</p></div></main>
-  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
-</body>
-</html>
+     <h2>Why Loops Need Widening</h2>
+     <p>Without a widening operator, fixed-point iteration over an unbounded loop can climb an infinite ascending chain and never terminate. Widening jumps to a safe upper bound in finitely many steps, letting tools like Astrée and synchronization analyzers like <a href="/PSynSyn.html">PSynSyn</a> finish predictably on real codebases.</p></div></main>
+  <footer><div class="container foot-row"><div><strong>PracticalSynthesis.org</strong> &middot; Computer Science &amp; Program Synthesis Reference Notes</div><div class="foot-links"><a href="/about.html">About</a><a href="/articles/verification-reading-list.html">References</a><a href="/privacy.html">Privacy</a></div></div></footer>
+</body></html>
