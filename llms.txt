@@ -1,0 +1,20 @@
+# Practical Synthesis
+
+> Independent computer science reference archive covering the Practical Synthesis workshops (PSY 2009-2013), automatic memory fence synthesis (Fender), parallel synchronization (PSynSyn), and formal concurrency verification.
+
+## Workshop & Project Archives
+- [Practical Synthesis Archive Home](https://practicalsynthesis.org/): Overview of synthesis workshops, memory models, and verification monographs.
+- [PSY 2009 Workshop Reference](https://practicalsynthesis.org/psy2009/): Reactive synthesis, GR(1), and CEGIS foundations.
+- [PSY 2011 Workshop Reference](https://practicalsynthesis.org/psy2011/): Bounded synthesis and concurrent sketch completion.
+- [PSY 2012 (ECOOP) Reference](https://practicalsynthesis.org/psy2012/): Object-oriented program sketching and API composition.
+- [PSY 2013 Workshop Reference](https://practicalsynthesis.org/psy2013/): Syntax-Guided Synthesis (SyGuS) and grammar-constrained search.
+- [Fender — Memory Fence Synthesis](https://practicalsynthesis.org/fender/): Automatic fence insertion via refinement propagation for TSO and PSO.
+- [PSynSyn — Parallel Synchronization](https://practicalsynthesis.org/PSynSyn.html): Synthesizing minimal deadlock-free synchronization primitives.
+
+## Technical Monographs
+- [Relaxed Memory Models](https://practicalsynthesis.org/articles/relaxed-memory-models.html): x86-TSO, ARMv8, and Java Memory Model ordering rules.
+- [Reactive Synthesis & GR(1)](https://practicalsynthesis.org/articles/reactive-synthesis-ltl.html): Solving reactive controller synthesis in polynomial BDD steps.
+- [Abstract Interpretation & Soundness](https://practicalsynthesis.org/articles/static-analysis-soundness.html): Intervals, octagons, polyhedra, and widening.
+- [Lock-Free Data Structures & CAS Loops](https://practicalsynthesis.org/articles/lock-free-data-structures.html): Treiber stacks, ABA hazards, and safe reclamation.
+- [SMT Solvers & CEGIS](https://practicalsynthesis.org/articles/smt-solvers-guide.html): Z3, CVC5, and counterexample-guided synthesis.
+- [Formal Methods Reading List](https://practicalsynthesis.org/articles/verification-reading-list.html): Foundational textbooks and landmark synthesis papers.
