@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fender — Automatic Fence Synthesis for Relaxed Memory Models | Practical Synthesis</title>
+  <meta name="description" content="Technical reference on Fender and automatic synthesis of memory fences via refinement propagation for TSO, PSO, and Java Memory Model concurrency.">
+  <link rel="canonical" href="https://practicalsynthesis.org/fender/">
+  <meta property="og:title" content="Fender — Automatic Fence Synthesis for Relaxed Memory Models | Practical Synthesis">
+  <meta property="og:description" content="Technical reference on Fender and automatic synthesis of memory fences via refinement propagation for TSO, PSO, and Java Memory Model concurrency.">
+  <meta property="og:url" content="https://practicalsynthesis.org/fender/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
+      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/" aria-current="page">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
+    </div>
+  </header>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Fender</div>
+    <h1>Fender: Automatic Synthesis of Memory Fences</h1>
+    <div class="meta">Concurrency Verification · TSO / PSO / Relaxed Memory Ordering</div>
+    <p>Writing correct lock-free concurrent algorithms on modern processors is notoriously error-prone because architectures such as x86 (TSO), SPARC (PSO/RMO), and ARM reorder memory operations through per-core store buffers. <strong>Fender</strong> demonstrated how static verification and refinement propagation can automatically infer the <em>minimal</em> set of memory fences needed to restore sequential consistency invariants.</p>
+    <h2>Classic Store-Buffering Litmus Test (Dekker Pattern)</h2>
+    <pre><code>// Initial state: x = 0, y = 0
+// Thread 1              // Thread 2
+x = 1;                   y = 1;
+r1 = y;                  r2 = x;
+
+// Under TSO without a full memory fence (MFENCE),
+// both threads can observe r1 == 0 AND r2 == 0!</code></pre>
+    <h2>How Refinement-Based Fence Synthesis Works</h2>
+    <ol>
+      <li><strong>Model the Weak Semantics:</strong> Represent processor store buffers as bounded queues or abstract state transitions alongside the program control-flow graph.</li>
+      <li><strong>Discover Counterexamples:</strong> Run state-space exploration to locate executions that violate a safety assertion (e.g., mutual exclusion failure when <code>r1 == 0 &amp;&amp; r2 == 0</code>).</li>
+      <li><strong>Compute Minimal Avoid-Sets:</strong> Identify the exact write-to-read edges responsible for the out-of-order visibility and insert the cheapest fence (such as <code>MFENCE</code> or release/acquire barriers) that eliminates the counterexample class.</li>
+    </ol>
+    <p>Read our companion breakdown on <a href="/articles/relaxed-memory-models.html">Relaxed Memory Models &amp; the Java Memory Model</a> for practical implications in C++, Rust, and JVM runtimes.</p></div></main>
+  <footer>
+    <div class="container foot-row">
+      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/articles/verification-reading-list.html">References</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
