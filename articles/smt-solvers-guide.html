@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMT Solvers &amp; CEGIS in Software Verification | Practical Synthesis</title>
+  <meta name="description" content="How Satisfiability Modulo Theories solvers like Z3 and CVC5 power bounded model checking and syntax-guided synthesis.">
+  <link rel="canonical" href="https://practicalsynthesis.org/articles/smt-solvers-guide.html">
+  <meta property="og:title" content="SMT Solvers &amp; CEGIS in Software Verification | Practical Synthesis">
+  <meta property="og:description" content="How Satisfiability Modulo Theories solvers like Z3 and CVC5 power bounded model checking and syntax-guided synthesis.">
+  <meta property="og:url" content="https://practicalsynthesis.org/articles/smt-solvers-guide.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
+      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
+    </div>
+  </header>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Articles</div><h1>SMT Solvers &amp; CEGIS in Practice</h1>
+     <div class="meta">Automated Reasoning · Z3 &amp; CVC5</div>
+     <p><strong>Satisfiability Modulo Theories (SMT)</strong> extends Boolean SAT solving with decision procedures for rich background theories—bit-vectors, linear integer arithmetic, arrays, uninterpreted functions, and floating-point numbers.</p>
+     <h2>Counterexample-Guided Inductive Synthesis (CEGIS)</h2>
+     <ol>
+       <li><strong>Synthesizer Phase:</strong> Ask the SMT solver for program parameters <code>p</code> that satisfy the specification on a finite set of test inputs <code>I</code>.</li>
+       <li><strong>Verifier Phase:</strong> Fix <code>p</code> and ask the solver if <em>any</em> input <code>x</code> violates the specification.</li>
+       <li><strong>Iterate:</strong> If no violating <code>x</code> exists, the synthesized program is formally verified! Otherwise add <code>x</code> to <code>I</code> and repeat.</li>
+     </ol>
+     <p>Tools such as Z3 (Microsoft Research) and CVC5 (Stanford / Iowa) make CEGIS practical for compiler peephole optimizers, cryptographic circuit checks, and cloud IAM policy verification.</p></div></main>
+  <footer>
+    <div class="container foot-row">
+      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/articles/verification-reading-list.html">References</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

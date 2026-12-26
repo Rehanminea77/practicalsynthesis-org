@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reactive Synthesis &amp; Generalized Reactivity(1) | Practical Synthesis</title>
+  <meta name="description" content="Why full LTL synthesis suffers 2EXPTIME complexity and how GR(1) specifications enable polynomial-time controller synthesis.">
+  <link rel="canonical" href="https://practicalsynthesis.org/articles/reactive-synthesis-ltl.html">
+  <meta property="og:title" content="Reactive Synthesis &amp; Generalized Reactivity(1) | Practical Synthesis">
+  <meta property="og:description" content="Why full LTL synthesis suffers 2EXPTIME complexity and how GR(1) specifications enable polynomial-time controller synthesis.">
+  <meta property="og:url" content="https://practicalsynthesis.org/articles/reactive-synthesis-ltl.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="site-title" href="/">Practical<span>Synthesis</span>.org</a>
+      <nav class="top-nav" aria-label="Main"><a href="/">Archive</a><a href="/psy2009/">PSY 2009</a><a href="/psy2012/">PSY 2012</a><a href="/fender/">Fender</a><a href="/PSynSyn.html">PSynSyn</a><a href="/articles/verification-reading-list.html">Reading List</a><a href="/about.html">About</a></nav>
+    </div>
+  </header>
+  <main><div class="container"><div class="crumb"><a href="/">Archive</a> / Articles</div><h1>Reactive Synthesis &amp; the GR(1) Breakthrough</h1>
+     <div class="meta">Temporal Logic · Controller &amp; Protocol Synthesis</div>
+     <p>Formulated by Alonzo Church in 1957, the <strong>reactive synthesis problem</strong> asks whether there exists a finite-state system that satisfies a temporal specification against every possible sequence of environment inputs—and if so, how to construct it automatically.</p>
+     <h2>The Complexity Wall</h2>
+     <p>Pnueli and Rosner proved in 1989 that synthesizing a system from arbitrary Linear Temporal Logic (LTL) formulas is <strong>2EXPTIME-complete</strong>, largely because determinizing Büchi automata via Safra's construction incurs an exponential blowup.</p>
+     <h2>How GR(1) Makes Synthesis Practical</h2>
+     <p>Bloem, Jobstmann, Piterman, Pnueli, and Sa'ar showed that restricting specifications to the <strong>Generalized Reactivity(1)</strong> fragment—written as assumptions on the environment implying guarantees of the system (<code>&square;&loz; A &rarr; &square;&loz; G</code>)—reduces synthesis to a symbolic fixed-point game solvable in <code>O(N&sup3;)</code> BDD operations. That insight powered robotics planners, hardware arbiters, and workshops like <a href="/psy2009/">PSY 2009</a>.</p></div></main>
+  <footer>
+    <div class="container foot-row">
+      <div><strong>PracticalSynthesis.org</strong> &mdash; Independent Computer Science &amp; Program Synthesis Reference Archive.</div>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/articles/verification-reading-list.html">References</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
